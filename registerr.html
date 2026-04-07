@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<link rel="stylesheet" href="css-layout-header.css">
+<style>
+   main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+    form {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        max-width: 500px;
+        width: 100%;
+    }
+
+    div {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        background: linear-gradient(90deg, rgb(2,96,34), rgb(0,150,80));
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    h3 {
+        margin-top: 20px;
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header1">
+    <img src="logo.png" alt="logo" id="logo">
+    <h1>Register Portal</h1>
+</header>
+
+<main>
+<form onsubmit="registerUser(event) ">
+
+    <h2>Create Account</h2><br>
+
+    <!-- BASIC INFO -->
+    <h3>Basic Information</h3>
+
+    <div>
+        <label>Full Name:</label>
+        <input type="text" id="fullName" required>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="email" id="email" required>
+    </div>
+
+    <div>
+        <label>Username:</label>
+        <input type="text" id="regUsername" required>
+    </div>
+
+    <div>
+        <label>Password:</label>
+        <input type="password" id="regPassword" required>
+    </div>
+
+    <div>
+        <label>Confirm Password:</label>
+        <input type="password" id="confirmPassword" required>
+    </div>
+
+    <!-- STUDENT INFO -->
+    <h3>Student Information</h3>
+
+    <div>
+        <label>Student ID:</label>
+        <input type="text" id="studentID">
+    </div>
+
+    <div>
+        <label>Home Address:</label>
+        <input type="text" id="address">
+    </div>
+
+    <div>
+        <label>Phone Number:</label>
+        <input type="text" id="phone">
+    </div>
+
+    <!-- CONTACT INFO -->
+    <h3>Parent / Guardian</h3>
+
+    <div>
+        <label>Parent Name:</label>
+        <input type="text" id="parentName">
+    </div>
+
+    <div>
+        <label>Parent Phone:</label>
+        <input type="text" id="parentPhone">
+    </div>
+
+    <div>
+        <label>Emergency Contact:</label>
+        <input type="text" id="emergencyContact">
+    </div>
+
+    <!-- MEDICAL -->
+    <h3>Medical Information</h3>
+
+    <div>
+        <label>Medical Conditions:</label>
+        <input type="text" id="medical">
+    </div>
+
+    <div>
+        <label>Needs Medication? (Yes/No):</label>
+        <input type="text" id="medication">
+    </div>
+s
+    <button type="submit">Register</button>
+
+    <div>
+        <p>Already have an account? <a href="registerr.html">Login here</a></p>
+    </div>
+
+</form>
+</main>
+
+<footer>
+    <p>© 2026 School System</p>
+</footer>
+
+<script>
+function registerUser(event) {
+    event.preventDefault();
+
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirm) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    // Save important login data
+    localStorage.setItem("username", document.getElementById("regUsername").value);
+    localStorage.setItem("password", password);
+
+    // Save extra info (optional)
+    localStorage.setItem("fullName", document.getElementById("fullName").value);
+    localStorage.setItem("email", document.getElementById("email").value);
+
+    alert("Registration successful!");
+    window.location.href = "stdc-profile.html";
+}
+</script>
+
+</body>
+</html>

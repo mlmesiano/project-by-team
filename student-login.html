@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Form</title>
+
+<link rel="stylesheet" href="css-layout-header.css">
+<style>
+    main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    div {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        background: linear-gradient(90deg, rgb(2,96,34), rgb(0,150,80));
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<header class="header1">
+    <img src="logo.png" alt="logo" id="logo">
+    <h1>Login Portal</h1>
+</header>
+
+<main>
+    <form action="stdc-profile.html" method="post">
+        <div>
+            <h2>Student Login here</h2><br>
+
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <div>
+            <p>Don't have an account? <a href="registerr.html">Register here</a></p>
+        </div>
+    </form>
+</main>
+
+<footer>
+    <p>© 2026 School System</p>
+</footer>
+
+<script>
+// LOGIN VALIDATION (added only)
+document.querySelector("form").addEventListener("submit", function(e) {
+    let inputUser = document.getElementById("username").value;
+    let inputPass = document.getElementById("password").value;
+
+    let savedUser = localStorage.getItem("username");
+    let savedPass = localStorage.getItem("password");
+
+    if (!savedUser || !savedPass) {
+        alert("No account found. Please register first.");
+        e.preventDefault();
+        return;
+    }
+
+    if (inputUser !== savedUser || inputPass !== savedPass) {
+        alert("Invalid username or password!");
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>

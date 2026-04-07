@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="stylesheet" href=" css-layout-header.css">
+    <link rel="stylesheet" href="navbar-design.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(to right, #e8f5e9, #f0f0f0);
+        }
+
+        header {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        /* Schedule Card Styles */
+        .schedule-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            min-height: 800px;
+        }
+
+        .schedule-photo {
+            flex: 0 0 300px;
+            background: linear-gradient(135deg, #26ce42 0%, rgb(0,150,80) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .schedule-photo img {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            object-fit: cover;
+        }
+
+        .schedule-form-panel {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .schedule-heading {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .schedule-heading h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .schedule-heading p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .schedule-table-container {
+            margin-bottom: 2.5rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .schedule-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .schedule-table tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .schedule-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .schedule-input::placeholder {
+            color: #95a5a6;
+        }
+
+        .field-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .field-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .field-group input,
+        .field-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .field-group input:focus,
+        .field-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        #schedule-notes {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .confirmSubmit {
+            background: linear-gradient(135deg, rgb(0,150,80), #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            align-self: center;
+        }
+
+        .confirmSubmit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .confirmSubmit:active {
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .schedule-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .schedule-photo {
+                flex: none;
+                height: 200px;
+            }
+            
+            .schedule-form-panel {
+                padding: 2rem 1.5rem;
+            }
+            
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.8rem 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header1">
+        <img src="logo.png" alt="error" id="logo">
+        <h1>Hi, Student</h1>
+    </header>
+    
+    <nav>
+        <div class="logo">MySite</div>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <ul>
+            <li><a href="stdc-profile.html">Profile</a></li>
+            <li class="active"><a href="stdc-schedule.html">Schedule</a></li>
+            <li><a href="stdc-grades.html">Grades</a></li>
+            <li class="divider"></li>
+            <li><a onclick="return confirmLogout()" href="student-login.html">Sign out</a></li>
+        </ul>
+        <div class="slider"></div>
+    </nav>  
+    
+    <main>
+        <section class="schedule-card">
+         
+            <div class="schedule-form-panel">
+                <div class="schedule-heading">
+                    <h2>Class Schedule</h2>
+                    <p>Update your weekly schedule here.</p>
+                </div>
+                <form class="schedule-form" autocomplete="on">
+                    <div class="schedule-table-container">
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>8:00 AM - 9:00 AM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>9:00 AM - 10:00 AM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>10:00 AM - 11:00 AM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>11:00 AM - 12:00 PM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>1:00 PM - 2:00 PM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                                <tr>
+                                    <td>2:00 PM - 3:00 PM</td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                    <td><input type="text" placeholder="Subject/Class" class="schedule-input"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                 
+                    
+                    <button class="confirmSubmit" type="submit">Save Schedule</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 My Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function confirmLogout() {
+            let result = confirm("Are you sure you want to sign out?");
+            if (result) {
+                window.location.href = "login.html"; 
+            } else {
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

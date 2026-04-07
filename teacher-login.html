@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Form</title>
+
+<link rel="stylesheet" href="css-layout-header.css">
+<style>
+    /* Additional styles for the login form can be added here */
+    main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px;
+    }
+
+    form {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    div {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        background: linear-gradient(90deg, rgb(2,96,34), rgb(0,150,80));
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+ 
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header1">
+    <img src="logo.png" alt="logo" id="logo">
+    <h1>Login Portal</h1>
+</header>
+
+<main class="main">
+    <form action="teacher-content.html" method="post">
+        <div><h2>Teacher Login here</h2> <br>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Login</button>
+       <button type="button" onclick="goHome()">Home</button>
+
+
+    </form>
+   
+</main> 
+<footer>
+    <p>© 2026 School System</p>
+</footer>
+<script>
+function goHome() {
+    window.location.href = "1pages.html";
+}
+</script>
+</body>
+</html>
+
